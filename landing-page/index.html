@@ -1,295 +1,335 @@
-
 <!DOCTYPE html>
 <html lang="en">
 <head>
     <meta charset="UTF-8">
     <meta name="viewport" content="width=device-width, initial-scale=1.0">
+
     <title>MHTECHIN | Workspace Portal</title>
+
     <link rel="stylesheet" href="style.css">
 </head>
 
 <body>
 
-    <!-- HEADER -->
-    <header class="header">
+<!-- HEADER -->
+<header class="header">
 
-        <div class="brand">
-            <img src="assets/images/mhtechin-logo.jpg"
-                 alt="MHTECHIN Logo"
-                 class="company-logo">
+    <div class="brand">
+        <img src="assets/images/mhtechin-logo.jpg"
+             alt="MHTECHIN Logo"
+             class="company-logo">
 
-            <div class="brand-text">
-                <h1>MHTECHIN</h1>
-                <p>WORKSPACE PORTAL</p>
-            </div>
+        <div class="brand-text">
+            <h1>MHTECHIN</h1>
+            <p>WORKSPACE PORTAL</p>
+        </div>
+    </div>
+
+    <div class="header-right">
+
+        <div class="time">
+            <span>INDIA TIME</span>
+            <strong id="indiaTime">--:--</strong>
         </div>
 
-        <div class="header-right">
+        <div class="time">
+            <span>USA TIME</span>
+            <strong id="usaTime">--:--</strong>
+        </div>
 
-            <div class="otp">
-                REG OTP
-                <strong>079274</strong>
-            </div>
+        <button id="themeBtn" class="theme-btn">
+            ☾ Midnight Cyber Dark
+        </button>
 
-            <div class="time">
-                <span>IN INDIA</span>
-                <strong id="indiaTime">--:--</strong>
-            </div>
+        <div class="user">
+            <strong>Karan Erande</strong>
+            <small>karan.erande@mhtechin.com</small>
+        </div>
 
-            <div class="time">
-                <span>US USA</span>
-                <strong>TIME ZONE</strong>
-            </div>
+    </div>
+</header>
 
-            <button id="themeBtn" class="theme-btn">
-                ☾ Midnight Cyber Dark
-            </button>
 
-            <div class="user">
+<!-- MAIN LAYOUT -->
+<div class="main-layout">
+
+<main class="main-content">
+
+
+<!-- ANNOUNCEMENTS -->
+<section class="announcements">
+
+    <h2>
+        <span class="cyan">◈</span>
+        Updates & Announcements
+    </h2>
+
+    <div class="announcement-grid">
+
+        <div class="announcement-card">
+            <h3>🚀 Creativity Meets Technology</h3>
+            <p>
+                At MHTECHIN, we believe great technology
+                starts with creative people.
+            </p>
+            <small>Company Updates</small>
+        </div>
+
+        <div class="announcement-card">
+            <h3>💻 A New Era of Digital Solutions</h3>
+            <p>
+                Delivering innovative digital solutions
+                and technology services.
+            </p>
+            <small>Technology Updates</small>
+        </div>
+
+        <div class="announcement-card">
+            <h3>🤝 MHTECHIN Expanding Its Network</h3>
+            <p>
+                Building strong partnerships and
+                creating new opportunities.
+            </p>
+            <small>Company News</small>
+        </div>
+
+    </div>
+
+</section>
+
+
+<!-- SEARCH -->
+<section class="search-section">
+
+    <div class="search-tags">
+        <button onclick="quickSearch('Shift')">Shift</button>
+        <button onclick="quickSearch('SOP')">SOP</button>
+        <button onclick="quickSearch('Offer')">Offer</button>
+        <button onclick="quickSearch('Payroll')">Payroll</button>
+    </div>
+
+    <input
+        type="text"
+        id="searchInput"
+        placeholder="Search portals, departments and tools..."
+    >
+
+</section>
+
+
+<!-- WELCOME -->
+<section class="welcome">
+
+    <h1>Welcome, Karan!</h1>
+
+    <p>
+        Access all your MHTECHIN tools and resources
+        in one place.
+    </p>
+
+    <div class="welcome-buttons">
+
+        <button>◉ Clock-in/Out Guide</button>
+        <button>▣ Timesheet Manual</button>
+        <button>▤ Portal Tour</button>
+
+    </div>
+
+</section>
+
+
+<!-- FREQUENT TOOLS -->
+<section class="tools-section">
+
+    <div class="tools-heading">
+
+        <h3>
+            ☷ All Portals & Tools
+            <span>(Ranked by Usage · Most Opened on Top)</span>
+        </h3>
+
+        <small id="toolCount">Loading tools...</small>
+
+    </div>
+
+    <div class="tools-grid" id="toolsGrid"></div>
+
+    <p id="noResults" hidden>
+        No matching tools found.
+    </p>
+
+</section>
+
+
+<!-- DEPARTMENTS -->
+<section class="tools-section department-section">
+
+    <div class="tools-heading">
+        <h3>🏢 Departments & Business Portals</h3>
+    </div>
+
+    <div class="tools-grid" id="departmentGrid"></div>
+
+</section>
+
+
+<!-- EMPLOYEE SERVICES -->
+<section class="tools-section">
+
+    <div class="tools-heading">
+        <h3>👤 Employee Services & Resources</h3>
+    </div>
+
+    <div class="tools-grid" id="employeeGrid"></div>
+
+</section>
+
+
+<!-- BUSINESS & E-COMMERCE -->
+<section class="tools-section">
+
+    <div class="tools-heading">
+        <h3>💼 Business & E-Commerce Modules</h3>
+    </div>
+
+    <div class="tools-grid" id="businessGrid"></div>
+
+</section>
+
+
+<!-- FOOTER -->
+<footer class="portal-footer">
+
+    <div class="footer-brand">
+        <h2>MHTECHIN</h2>
+        <p>Centralized Internal Operations & Workforce Management Platform</p>
+    </div>
+
+    <div class="footer-columns">
+
+        <div>
+            <h3>Core Portals</h3>
+            <a href="#">Shift Tracker</a>
+            <a href="#">Daily Timesheet</a>
+            <a href="#">HR & People Services</a>
+            <a href="#">Leave Management</a>
+            <a href="#">Standard Operating Procedures</a>
+            <a href="#">Team Chat & Connect</a>
+        </div>
+
+        <div>
+            <h3>Security & Policies</h3>
+            <a href="#">Non-Disclosure Agreement</a>
+            <a href="#">Data Privacy Policy</a>
+            <a href="#">Terms of Access & Service</a>
+            <a href="#">Server Status & Uptime</a>
+            <a href="#">System Documentation</a>
+        </div>
+
+        <div>
+            <h3>Helpdesk & Support</h3>
+            <p>Email: support@mhtechin.com</p>
+            <p>Head Office: Pune, Maharashtra, India</p>
+            <a href="https://mhtechin.com/">Company Website</a>
+        </div>
+
+    </div>
+
+    <div class="security-warning">
+        ⚠ Authorized Personnel Access Warning
+
+        <p>
+            This portal is exclusively for authorized MHTECHIN
+            employees, contractors and business partners.
+            Unauthorized access and misuse are prohibited.
+        </p>
+    </div>
+
+    <p class="copyright">
+        © 2026 MHTECHIN — All Rights Reserved.
+        Built with precision for MHTECHIN Team.
+    </p>
+
+</footer>
+
+</main>
+
+
+<!-- RIGHT SIDEBAR -->
+<aside class="sidebar">
+
+    <div class="profile-section">
+
+        <h3>Your Profile</h3>
+        <small>Managed by the organization</small>
+
+        <div class="profile">
+
+            <div class="avatar">K</div>
+
+            <div>
                 <strong>Karan Erande</strong>
-                <small>karan.erande@mhtechin.com</small>
+                <p>karan.erande@mhtechin.com</p>
+                <small>Employee</small>
             </div>
 
         </div>
-    </header>
-
-
-    <!-- MAIN LAYOUT -->
-    <div class="main-layout">
-
-        <main class="main-content">
-
-            <!-- ANNOUNCEMENTS -->
-            <section class="announcements">
-
-                <h2>
-                    <span class="cyan">◈</span>
-                    Updates & Announcements
-                </h2>
-
-                <div class="announcement-grid">
-
-                    <div class="announcement-card">
-                        <h3>🚀 Creativity Meets Technology</h3>
-                        <p>
-                            At MHTECHIN, we believe great technology
-                            starts with creative people. Our team
-                            brings together creativity and innovation.
-                        </p>
-                        <small>Company Updates</small>
-                    </div>
-
-                    <div class="announcement-card">
-                        <h3>💻 A New Era of Digital Solutions</h3>
-                        <p>
-                            Delivering innovative digital solutions
-                            and technology services to help businesses
-                            grow and succeed.
-                        </p>
-                        <small>Technology Updates</small>
-                    </div>
-
-                    <div class="announcement-card">
-                        <h3>🤝 MHTECHIN Expanding Its Network</h3>
-                        <p>
-                            Building strong partnerships and creating
-                            new opportunities through technology
-                            and collaboration.
-                        </p>
-                        <small>Company News</small>
-                    </div>
-
-                </div>
-
-            </section>
-
-
-            <!-- SEARCH -->
-            <section class="search-section">
-
-                <div class="search-tags">
-                    <button>Shift</button>
-                    <button>SOP</button>
-                    <button>Offer</button>
-                </div>
-
-                <input
-                    type="text"
-                    id="searchInput"
-                    placeholder="Search tools..."
-                >
-
-            </section>
-
-
-            <!-- WELCOME -->
-            <section class="welcome">
-
-                <h1>Welcome, Karan!</h1>
-
-                <p>
-                    Access all your MHTECHIN tools and resources
-                    in one place.
-                </p>
-
-                <div class="welcome-buttons">
-                    <button>◉ Clock-in/Out Guide</button>
-                    <button>▣ Timesheet Manual</button>
-                    <button>▤ Portal Tour</button>
-                </div>
-
-            </section>
-
-
-            <!-- TOOLS -->
-            <section class="tools-section">
-
-                <div class="tools-heading">
-                    <h3>
-                        ☷ All Portals & Tools
-                        <span>(Ranked by Usage · Most Opened on Top)</span>
-                    </h3>
-
-                    <small>7 tools frequently used (22 total count)</small>
-                </div>
-
-                <div class="tools-grid" id="toolsGrid">
-
-                    <div class="tool-card">
-                        <div class="tool-icon">👥</div>
-                        <h3>Chat with Team</h3>
-                        <p>Chat with Project Team members</p>
-                        <small>🔥 8</small>
-                    </div>
-
-                    <div class="tool-card">
-                        <div class="tool-icon">🎥</div>
-                        <h3>Meeting Links</h3>
-                        <p>Access your meeting links on server</p>
-                        <small>🔥 6</small>
-                    </div>
-
-                    <div class="tool-card">
-                        <div class="tool-icon">◷</div>
-                        <h3>Manage your Shifts</h3>
-                        <p>Do Clock-in & Clock-out as per shift hours.</p>
-                        <small>🔥 3</small>
-                    </div>
-
-                    <div class="tool-card">
-                        <div class="tool-icon">📋</div>
-                        <h3>Submit Timesheet</h3>
-                        <p>Submit your timesheet daily</p>
-                        <small>🔥 5</small>
-                    </div>
-
-                    <div class="tool-card">
-                        <div class="tool-icon">📁</div>
-                        <h3>Company Documents</h3>
-                        <p>Access important company documents</p>
-                        <small>🔥 4</small>
-                    </div>
-
-                    <div class="tool-card">
-                        <div class="tool-icon">📢</div>
-                        <h3>Company Updates</h3>
-                        <p>Read the latest company announcements</p>
-                        <small>🔥 3</small>
-                    </div>
-
-                </div>
-
-                <p id="noResults" hidden>
-                    No matching tools found.
-                </p>
-
-            </section>
-
-        </main>
-
-
-        <!-- RIGHT SIDEBAR -->
-        <aside class="sidebar">
-
-            <div class="profile-section">
-
-                <h3>Your Profile</h3>
-                <small>managed by the organization</small>
-
-                <div class="profile">
-                    <div class="avatar">K</div>
-
-                    <div>
-                        <strong>Karan Erande</strong>
-                        <p>karan.erande@mhtechin.com</p>
-                        <small>Employee</small>
-                    </div>
-                </div>
-
-            </div>
-
-
-            <div class="active-section">
-
-                <h3>🏆 Most Active</h3>
-                <small>Resets every Saturday 11:59 PM IST</small>
-
-                <div class="leader-tabs">
-                    <button class="selected">Weekly</button>
-                    <button>Daily</button>
-                </div>
-
-                <div class="leader">
-                    <span>🥇</span> Basak Pramanik
-                </div>
-
-                <div class="leader">
-                    <span>#2</span> VANDANA MAJJI
-                </div>
-
-                <div class="leader">
-                    <span>#3</span> ABHISHEK SHELKE
-                </div>
-
-                <div class="leader">
-                    <span>#4</span> Karan Erande (You)
-                </div>
-
-                <div class="leader">
-                    <span>#5</span> SUMIT TRIBHUVAN
-                </div>
-
-                <div class="leader">
-                    <span>#6</span> Pranjal Verma
-                </div>
-
-            </div>
-
-
-            <div class="quick-links">
-
-                <h3>Quick Links</h3>
-
-                <a href="https://mhtechin.com/" target="_blank">
-                    Website
-                </a>
-
-                <a href="#">HRMS</a>
-
-                <a href="#">Mobile App</a>
-
-            </div>
-
-        </aside>
 
     </div>
 
 
-    <footer>
-        © 2026 MHTECHIN. Workspace Portal.
-    </footer>
+    <!-- LEADERBOARD -->
+    <div class="active-section">
 
-    <script src="script.js"></script>
+        <h3>🏆 Most Active</h3>
+
+        <small>Resets every Saturday 11:59 PM IST</small>
+
+        <div class="leader-tabs">
+
+            <button class="selected"
+                    onclick="showLeaderboard('weekly',this)">
+                Weekly
+            </button>
+
+            <button onclick="showLeaderboard('daily',this)">
+                Daily
+            </button>
+
+        </div>
+
+        <div id="leaderboardList"></div>
+
+    </div>
+
+
+    <!-- QUICK LINKS -->
+    <div class="quick-links">
+
+        <h3>Quick Links</h3>
+
+        <a href="https://mhtechin.com/" target="_blank">
+            Website
+        </a>
+
+        <a href="#">HRMS</a>
+        <a href="#">Mobile App</a>
+        <a href="#">Assessment</a>
+        <a href="#">Careers</a>
+        <a href="#">Email Extractor</a>
+        <a href="#">LinkedIn</a>
+        <a href="#">Freelancer</a>
+        <a href="#">Google Me</a>
+        <a href="#">Block Me</a>
+
+    </div>
+
+</aside>
+
+</div>
+
+
+<script src="script.js"></script>
 
 </body>
 </html>
